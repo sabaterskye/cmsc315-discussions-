@@ -1,94 +1,111 @@
-"""
-====================================================
-UNIT 6 DISCUSSION: Python Dictionaries as Hash Tables
-====================================================
-
-INSTRUCTIONS:
-In this activity, you will work with Python dictionaries
-to simulate the behavior of a hash table.
-
-You will modify the provided starter code to demonstrate
-common operations and explain key concepts.
-
-Follow all TODO prompts in the code and ensure your output
-clearly communicates what your program is doing at each step.
-
-----------------------------------------------------
-"""
-
 
 def main():
     print("=== UNIT 6: DICTIONARIES AS HASH TABLES ===")
 
     # ===============================
-    # TODO (Student): CREATE A HASH TABLE
+    # CREATE A HASH TABLE
     # ===============================
-    #
-    # Requirements:
-    # 1. Create an empty dictionary.
-    # 2. Add at least 5 key-value pairs.
-    # 3. Add comments explaining how a dictionary
-    #    behaves like a hash table.
-    # 4. Display the contents of the dictionary.
 
+    # This dictionary stores plants and their information.
+    # Python dictionaries use hashing to locate values by their keys.
+    plants = {}
+
+    # Add five plants and their details.
+    plants["Oak Tree"] = "Produces acorns"
+    plants["Sunflower"] = "Attracts pollinators"
+    plants["Lavender"] = "Attracts bees"
+    plants["Fern"] = "Grows in shaded areas"
+    plants["Milkweed"] = "Supports monarch butterflies"
 
     print("\n=== INSERT OPERATIONS ===")
-    print("TODO: Create a dictionary and add multiple key-value pairs.")
+    print("Current plant dictionary:")
+    print(plants)
 
     # ===============================
-    # TODO (Student): LOOKUP OPERATIONS
+    # LOOKUP OPERATIONS
     # ===============================
-    #
-    # Requirements:
-    # 1. Retrieve at least two existing keys.
-    # 2. Clearly display the lookup results.
-    # 3. Add meaningful comments to explain how the lookup works.
 
     print("\n=== LOOKUP OPERATIONS ===")
-    print("TODO: Demonstrate successful key lookups.")
+
+    # Use keys to quickly retrieve specific plant information.
+    print("Oak Tree:", plants["Oak Tree"])
+    print("Milkweed:", plants["Milkweed"])
 
     # ===============================
-    # TODO (Student): UPDATE OPERATIONS
+    # UPDATE OPERATIONS
     # ===============================
-    #
-    # Requirements:
-    # 1. Update the value associated with an existing key.
-    # 2. Display the dictionary before and after the update.
-    # 3. Use comments to explain what happens when an existing key is assigned
-    #    a new value.
 
     print("\n=== UPDATE OPERATIONS ===")
-    print("TODO: Demonstrate updating an existing key.")
+    print("Before update:", plants)
+
+    # Assigning a new value to an existing key replaces its old value.
+    plants["Sunflower"] = "Provides seeds for birds"
+
+    print("After update:", plants)
 
     # ===============================
-    # TODO (Student): DELETE OPERATIONS
+    # DELETE OPERATIONS
     # ===============================
-    #
-    # Requirements:
-    # 1. Delete at least one key-value pair.
-    # 2. Display the dictionary before and after deletion.
-    # 3. Use comments to explain what happens when a key is removed.
 
     print("\n=== DELETE OPERATIONS ===")
-    print("TODO: Demonstrate deleting a key-value pair.")
+    print("Before deletion:", plants)
+
+    # The pop() method removes the selected key and its value.
+    plants.pop("Fern")
+
+    print("After deletion:", plants)
 
     # ===============================
-    # TODO (Student): EDGE CASES
+    # EDGE CASES
     # ===============================
-    #
-    # Demonstrate at least two edge cases.
-    #
-    # Example ideas:
-    # - Lookup a missing key
-    # - Delete a missing key safely
-    # - Update a missing key
-    # - Use an empty dictionary
-    #
-    # Explain what happens in each case.
 
     print("\n=== EDGE CASES ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    # get() safely handles a key that does not exist.
+    print("Missing plant:", plants.get("Rose", "Plant not found"))
+
+    # pop() can safely remove a missing key with a default value.
+    removed = plants.pop("Cactus", "Plant not found")
+    print("Delete missing plant:", removed)
+
+    # Updating a missing key creates a new key-value pair.
+    plants["Wildflower"] = "Provides food for pollinators"
+    print("After adding missing key:", plants)
+
+    # An empty dictionary contains no key-value pairs.
+    empty_plants = {}
+    print("Empty dictionary:", empty_plants)
+
+
+    # ===============================
+    # REAL-WORLD SCENARIO
+    # ===============================
+
+    print("\n=== NATURE CONSERVATION CENTER ===")
+
+    # A conservation center tracks plants in its nature preserve.
+    nature_center = {
+        "Red Maple": "Native tree",
+        "Black-Eyed Susan": "Native wildflower",
+        "Monarch Butterfly": "Pollinator",
+        "White Oak": "Wildlife habitat"
+    }
+
+    print("Current nature center records:")
+    for name, description in nature_center.items():
+        print(name, "-", description)
+
+    # Update a record when new information is collected.
+    nature_center["Monarch Butterfly"] = "Pollinator and protected species"
+
+    print("\nUpdated conservation record:")
+    print("Monarch Butterfly:", nature_center["Monarch Butterfly"])
+
+    # Remove a record when a species is no longer being tracked.
+    nature_center.pop("White Oak")
+
+    print("\nFinal nature center records:")
+    print(nature_center)
 
 
 if __name__ == "__main__":
