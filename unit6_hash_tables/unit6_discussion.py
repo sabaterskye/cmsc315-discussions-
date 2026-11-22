@@ -4,7 +4,7 @@ def main():
 
     # ===============================
     # CREATE A HASH TABLE
-    # ===============================
+    # ===============================K
 
     # This dictionary stores plants and their information.
     # Python dictionaries use hashing to locate values by their keys.
