@@ -27,4 +27,10 @@ Your reflection should be approximately 150–200 words and address the followin
 
 1. What concepts or skills did you learn while completing this assignment?
 2. What challenges did you encounter, and how did you overcome them?
-3. Compare and constrast each sorting algorithm based on efficiency differences, tradeoffs made, and when to each.
+3. Compare and constrast each sorting algorithm based on efficiency differences, tradeoffs made, and when to each.      
+
+While completing this assignment, I learned how Bubble Sort and Merge Sort can be used to organize nature-related information, such as tree heights, weekly rainfall measurements, and wildlife observations. I gained more experience using Python functions, loops, recursion, and lists. I also learned how sorting data can make it easier to compare measurements and identify patterns in nature.
+
+One challenge I encountered was understanding how Merge Sort divides the data into smaller lists before combining them in the correct order. I overcame this by breaking down the process and following how the two halves are sorted and merged. I also tested different situations, including empty lists, already sorted values, and duplicate measurements, to make sure both algorithms worked correctly.
+
+Bubble Sort is easier to understand and works well for smaller datasets, but its average and worst-case time complexity is O(n²). Merge Sort is more efficient for larger datasets because its time complexity is O(n log n), although it requires additional memory. For example, I would use Merge Sort to organize large amounts of wildlife observations, while Bubble Sort would be sufficient for a small list of tree heights.
