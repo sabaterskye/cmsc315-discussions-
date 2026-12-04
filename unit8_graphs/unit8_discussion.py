@@ -1,91 +1,118 @@
-"""
-===========================================================
-UNIT 8 DISCUSSION: BREADTH-FIRST SEARCH (BFS)
-===========================================================
 
-STUDENT INSTRUCTIONS:
-
-This assignment is designed to help you understand how graphs
-are traversed using Breadth-First Search (BFS) and how this
-applies to real-world systems (e.g., networks, routes,
-social connections).
-
-===========================================================
-"""
 
 from collections import deque
+import networkx as nx
+import matplotlib.pyplot as plt
 
 
 def bfs(graph, start):
-    """
-    TODO (Student):
-    Implement Breadth-First Search (BFS).
+    # BFS uses a queue to visit nearby airports first.
+    if start not in graph:
+        return []
 
-    Requirements:
-    - Use a queue to manage traversal order.
-    - Track visited nodes to prevent revisiting nodes.
-    - Visit nodes level by level.
-    - Return the order in which nodes were visited.
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    order = []
 
-    Add comments explaining:
-    - Why a queue is used.
-    - Why neighbors are added to the queue.
-    - How BFS differs from depth-first traversal.
-    """
+    while queue:
+        current = queue.popleft()
+        order.append(current)
 
-    pass
+        # Add connected airports that have not been visited yet.
+        for neighbor in graph[current]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    # BFS visits level by level, unlike DFS, which goes deeper first.
+    return order
+
+
+def display_graph(graph):
+    # Create a visual graph using airport codes and connections.
+    G = nx.Graph()
+
+    for airport, connections in graph.items():
+        for connection in connections:
+            G.add_edge(airport, connection)
+
+    pos = nx.spring_layout(G, seed=42)
+
+    nx.draw(
+        G,
+        pos,
+        with_labels=True,
+        node_color="lightblue",
+        node_size=2500,
+        font_size=10,
+        font_weight="bold"
+    )
+
+    plt.title("Airport Connection Graph")
+    plt.show()
 
 
 def main():
     print("=== UNIT 8: BREADTH-FIRST SEARCH ===")
 
-    # ===============================
-    # TODO (Student): CREATE A GRAPH
-    # ===============================
-    #
-    # Requirements:
-    # 1. Create a graph using an adjacency list.
-    # 2. Include at least 6 nodes.
-    # 3. Include multiple connections between nodes.
-    # 4. Clearly display the graph structure.
-    # 5. Use comments to explain what the nodes and edges represent.
+    # Nodes represent airports.
+    # Edges represent direct flight connections.
+    graph = {
+        "SBY": ["BWI", "PHL"],
+        "BWI": ["SBY", "DCA"],
+        "PHL": ["SBY", "JFK"],
+        "DCA": ["BWI", "ATL"],
+        "JFK": ["PHL", "BOS"],
+        "ATL": ["DCA"],
+        "BOS": ["JFK"]
+    }
 
+    # Display the original graph.
     print("\n=== GRAPH STRUCTURE ===")
-    print("TODO: Create and display a graph.")
+    for airport, connections in graph.items():
+        print(f"{airport}: {connections}")
 
-    # ===============================
-    # TODO (Student): BFS TRAVERSAL
-    # ===============================
-    #
-    # Requirements:
-    # 1. Select a starting node.
-    # 2. Perform BFS traversal.
-    # 3. Display the traversal order.
-    # 4. Use comments to explain how BFS visits nodes level by level.
-    # 5. Add at least one additional node or edge
-    #    and demonstrate the updated traversal.
+    display_graph(graph)
 
+    # Start BFS at Salisbury Regional Airport.
     print("\n=== BFS TRAVERSAL ===")
-    print("TODO: Perform and explain BFS traversal.")
+    print("Starting at SBY:", bfs(graph, "SBY"))
 
-    # ===============================
-    # TODO (Student): EDGE CASES
-    # ===============================
-    #
-    # Demonstrate at least two edge cases.
-    #
-    # Example ideas:
-    # - Start from a different node
-    # - Use a disconnected graph
-    # - Handle a missing start node safely
-    # - Graph containing only one node
-    # - Empty graph
-    #
-    # Explain what happens in each case.
+    # Add Richmond International Airport and its connections.
+    graph["SBY"].append("RIC")
+    graph["RIC"] = ["SBY", "ATL"]
+    graph["ATL"].append("RIC")
 
+    print("\n=== UPDATED GRAPH ===")
+    for airport, connections in graph.items():
+        print(f"{airport}: {connections}")
+
+    print("Updated BFS:", bfs(graph, "SBY"))
+
+    # Display the updated graph.
+    display_graph(graph)
+
+    # Demonstrate different edge cases.
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    # Edge case 1: Start from a different airport.
+    print("Starting at BOS:", bfs(graph, "BOS"))
+
+    # Edge case 2: Include a disconnected airport.
+    disconnected_graph = {
+        "SBY": ["BWI"],
+        "BWI": ["SBY"],
+        "DEN": []
+    }
+    print("Disconnected graph:", bfs(disconnected_graph, "SBY"))
+
+    # Edge case 3: Start with an airport that does not exist.
+    print("Missing airport:", bfs(graph, "MIA"))
+
+    # Edge case 4: A graph with only one airport.
+    single_node = {"SBY": []}
+    print("Single airport:", bfs(single_node, "SBY"))
 
 
 if __name__ == "__main__":
